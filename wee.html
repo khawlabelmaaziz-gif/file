@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة زفاف سارة ومحمد</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* الافتتاحية */
+#intro {
+  z-index: 100;
+  background: #fff;
+  animation: fadeIn 1s ease both;
+}
+
+.board {
+  width: min(90vw, 600px);
+  padding: 45px 20px;
+  text-align: center;
+  border: 3px solid #d4af37;
+  background: #fffdf7;
+  animation: boardIn 2s ease both;
+}
+
+@keyframes boardIn {
+  0% {
+    opacity: 0;
+    transform: scale(.6);
+    filter: blur(15px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.board h1 {
+  font-family: "Amiri", serif;
+  color: #2b2415;
+  font-size: clamp(22px, 6vw, 40px);
+  animation: textUp 1.5s ease 1s both;
+}
+
+.board p {
+  color: #6d5c37;
+  animation: textUp 1.5s ease 1.5s both;
+}
+
+@keyframes textUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* المشهد السينمائي */
+#cinema {
+  z-index: 10;
+  background: linear-gradient(#0a0a0a, #171310, #000);
+  animation: fadeIn 1.5s ease both;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 80%, rgba(212,175,55,.25), transparent 55%);
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
+
+/* العروسان */
+.couple {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 200px;
+  animation: walk 4s ease-in-out infinite;
+}
+
+@keyframes walk {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-12px);
+  }
+}
+
+.bride, .groom {
+  position: absolute;
+  bottom: 0;
+  width: 70px;
+  height: 180px;
+}
+
+.bride { right: 15px; }
+.groom { left: 15px; }
+
+.bride .head, .groom .head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d8b08c;
+}
+
+.bride .dress {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62px;
+  height: 140px;
+  background: #fff;
+  border-radius: 30px 30px 5px 5px;
+  animation: dress 2.5s ease-in-out infinite;
+}
+
+@keyframes dress {
+  0%, 100% { transform: translateX(-50%) skewX(0); }
+  50% { transform: translateX(-50%) skewX(5deg); }
+}
+
+.groom .suit {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 135px;
+  background: #111;
+  border-radius: 15px 15px 5px 5px;
+  animation: suit 2.5s ease-in-out infinite;
+}
+
+@keyframes suit {
+  0%, 100% { transform: translateX(-50%) skewX(0); }
+  50% { transform: translateX(-50%) skewX(-5deg); }
+}
+
+/* الباب ثلاثي الأبعاد */
+.door-area {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(400px, 90vw);
+  height: 68vh;
+  perspective: 1200px;
+  z-index: 5;
+}
+
+.door {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.door-left, .door-right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(#2c2216, #100c07);
+  border: 2px solid #d4af37;
+  transition: transform 2s ease;
+}
+
+.door-left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.door-right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.door.open .door-left {
+  transform: rotateY(-100deg);
+}
+
+.door.open .door-right {
+  transform: rotateY(100deg);
+}
+
+#enterBtn {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 15px 30px;
+  border: 1px solid #d4af37;
+  border-radius: 50px;
+  background: rgba(0,0,0,.6);
+  color: #fff;
+  font-size: 17px;
+  cursor: pointer;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(212,175,55,0); }
+  50% { box-shadow: 0 0 25px rgba(212,175,55,.8); }
+}
+
+/* القاعة */
+#hall {
+  z-index: 20;
+  background: linear-gradient(#0b0804, #191410, #000);
+  animation: fadeIn 1.5s ease both;
+}
+
+.hall-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, rgba(255,220,130,.25), transparent 45%);
+  animation: glow 3s ease-in-out infinite;
+}
+
+.column {
+  position: absolute;
+  bottom: 0;
+  width: 65px;
+  height: 75%;
+  background: linear-gradient(90deg, #555, #ddd, #777, #eee, #444);
+  border-radius: 10px 10px 0 0;
+}
+
+.column.right { right: 4%; }
+.column.left { left: 4%; }
+
+.chandelier {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 200px;
+}
+
+.chain {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 50px;
+  background: #d4af37;
+}
+
+.crown {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 60px;
+  border: 5px solid #d4af37;
+  border-radius: 50%;
+  animation: swing 5s ease-in-out infinite;
+}
+
+@keyframes swing {
+  0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+  50% { transform: translateX(-50%) rotate(2deg); }
+}
+
+.bulb {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff2c0;
+  box-shadow: 0 0 20px #ffe08a;
+  animation: blink 2s infinite;
+}
+
+.b1 { top: 85px; left: 30px; }
+.b2 { top: 95px; left: 90px; }
+.b3 { top: 95px; right: 90px; }
+.b4 { top: 85px; right: 30px; }
+
+@keyframes blink {
+  0%, 100% { opacity: .5; }
+  50% { opacity: 1; }
+}
+
+.floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 25%;
+  background: repeating-linear-gradient(90deg, #171310 0 40px, #0d0a07 40px 80px);
+  transform: perspective(600px) rotateX(60deg);
+}
+
+/* بطاقة الدعوة */
+#invite {
+  z-index: 50;
+  padding: 20px;
+  background: #050505;
+  animation: fadeIn 1s ease both;
+}
+
+.card {
+  width: min(94vw, 580px);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px solid #d4af37;
+  background: linear-gradient(#0d0a06, #171208);
+  animation: cardIn 1.5s ease both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bismillah {
+  font-family: "Amiri", serif;
+  color: #d4af37;
+  margin-bottom: 18px;
+}
+
+.small {
+  color: #ccc;
+  margin-bottom: 15px;
+}
+
+.names {
+  font-family: "Amiri", serif;
+  font-size: clamp(32px, 9vw, 55px);
+  margin-bottom: 22px;
+}
+
+.and {
+  color: #d4af37;
+}
+
+.info {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.info p {
+  padding: 14px;
+  border: 1px solid rgba(212,175,55,.35);
+  background: rgba(255,255,255,.04);
+}
+
+.info span:first-child {
+  color: #d4af37;
+  font-size: 14px;
+}
+
+.map-btn {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 50px;
+  text-decoration: none;
+  color: #14100a;
+  font-weight: bold;
+  background: #d4af37;
+  transition: transform .3s ease;
+}
+
+.map-btn:hover {
+  transform: translateY(-4px);
+}
+
+.footer {
+  margin-top: 18px;
+  color: #bbb;
+}
+
+@media (max-width: 600px) {
+  .couple {
+    width: 190px;
+    height: 165px;
+    bottom: 24%;
+  }
+
+  .bride, .groom {
+    width: 60px;
+    height: 150px;
+  }
+
+  .bride .dress {
+    width: 52px;
+    height: 112px;
+  }
+
+  .groom .suit {
+    width: 42px;
+    height: 110px;
+  }
+
+  .door-area {
+    height: 60vh;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- الافتتاحية -->
+<div class="screen" id="intro">
+  <div class="board">
+    <h1 id="introTitle">مرحباً بكم في عرس سارة ومحمد</h1>
+    <p>ليلة تُروى بالفرح والجمال</p>
+  </div>
+</div>
+
+<!-- المشهد السينمائي -->
+<div class="screen hidden" id="cinema">
+  <div class="glow"></div>
+
+  <div class="couple">
+    <div class="bride">
+      <div class="head"></div>
+      <div class="dress"></div>
+    </div>
+
+    <div class="groom">
+      <div class="head"></div>
+      <div class="suit"></div>
+    </div>
+  </div>
+
+  <div class="door-area">
+    <div class="door" id="door">
+      <div class="door-left"></div>
+      <div class="door-right"></div>
+    </div>
+  </div>
+
+  <button id="enterBtn">ادخلوا إلى القاعة</button>
+</div>
+
+<!-- القاعة -->
+<div class="screen hidden" id="hall">
+  <div class="hall-glow"></div>
+
+  <div class="column right"></div>
+  <div class="column left"></div>
+
+  <div class="chandelier">
+    <div class="chain"></div>
+    <div class="crown"></div>
+    <div class="bulb b1"></div>
+    <div class="bulb b2"></div>
+    <div class="bulb b3"></div>
+    <div class="bulb b4"></div>
+  </div>
+
+  <div class="floor"></div>
+</div>
+
+<!-- بطاقة الدعوة -->
+<div class="screen hidden" id="invite">
+  <div class="card">
+    <p class="bismillah">بسم الله الرحمن الرحيم</p>
+    <p class="small">يتشرفان بدعوتكم لحضور حفل زفافهما</p>
+
+    <h2 class="names">
+      <span id="brideName">سارة</span>
+      <span class="and">و</span>
+      <span id="groomName">محمد</span>
+    </h2>
+
+    <div class="info">
+      <p><span>التاريخ</span><br><span id="weddingDate">الأربعاء 30 ديسمبر 2026</span></p>
+      <p><span>الوقت</span><br><span id="weddingTime">19:00</span></p>
+      <p><span>المكان</span><br><span id="weddingVenue">قاعة حفلات بالصديق</span></p>
+    </div>
+
+    <a id="mapBtn" class="map-btn" target="_blank" rel="noopener">
+      افتح الموقع في خرائط Bing
+    </a>
+
+    <p class="footer">نتشرف بحضوركم ومشاركتكم فرحتنا</p>
+  </div>
+</div>
+
+<script>
+const weddingData = {
+  brideName: "سارة",
+  groomName: "محمد",
+  weddingDate: "الأربعاء 30 ديسمبر 2026",
+  weddingTime: "19:00",
+  weddingVenue: "قاعة حفلات بالصديق",
+  mapQuery: "قاعة حفلات بالصديق"
+};
+
+const intro = document.getElementById("intro");
+const cinema = document.getElementById("cinema");
+const hall = document.getElementById("hall");
+const invite = document.getElementById("invite");
+const door = document.getElementById("door");
+const enterBtn = document.getElementById("enterBtn");
+const mapBtn = document.getElementById("mapBtn");
+
+function setData() {
+  document.getElementById("brideName").textContent = weddingData.brideName;
+  document.getElementById("groomName").textContent = weddingData.groomName;
+  document.getElementById("weddingDate").textContent = weddingData.weddingDate;
+  document.getElementById("weddingTime").textContent = weddingData.weddingTime;
+  document.getElementById("weddingVenue").textContent = weddingData.weddingVenue;
+
+  document.getElementById("introTitle").textContent =
+    "مرحباً بكم في عرس " + weddingData.brideName + " و" + weddingData.groomName;
+
+  mapBtn.href = "https://www.bing.com/maps?q=" + encodeURIComponent(weddingData.mapQuery);
+}
+
+setData();
+
+// الانتقال من الافتتاحية إلى المشهد
+setTimeout(() => {
+  intro.classList.add("hidden");
+  cinema.classList.remove("hidden");
+}, 4000);
+
+// فتح الأبواب والانتقال إلى القاعة
+enterBtn.addEventListener("click", () => {
+  enterBtn.style.display = "none";
+
+  door.classList.add("open");
+
+  setTimeout(() => {
+    hall.classList.remove("hidden");
+  }, 1000);
+
+  setTimeout(() => {
+    invite.classList.remove("hidden");
+  }, 2200);
+});
+</script>
+
+</body>
+</html>
